@@ -27,9 +27,9 @@
 
 <section id="projects-panel" class="category-panel">
   <article>
-  <h3>RLC Diagram with Automation studio</h3>
+  <h3>Relay Logic Control (RLC) Diagrams with Automation Studio</h3>
   <p>
-  I created an RLC circuit diagram in Automation Studio with eight operating
+  I created relay logic control (RLC) diagrams in Automation Studio with eight operating
   sequences. While building it, I learned how a relay works and controls a
   circuit. You can watch my video demonstration in the Videos section. To open
   and run the simulation yourself, you need Automation Studio.
@@ -120,8 +120,8 @@
 
   <p><strong>Sequence of Operation</strong></p>
   <ul>
-    <li>Pressing push button 1 turns lamp 1 on. Push button 3 turns it off.</li>
-    <li>Pressing push button 2 turns lamp 2 on. Push button 3 turns it off.</li>
+    <li>Pressing push button 2S turns lamp 1 on. The common stop push button 1S turns it off.</li>
+    <li>Pressing push button 3S turns lamp 2 on. The common stop push button 1S turns it off.</li>
     <li>If lamp 1 is started first, lamp 2 cannot be turned on at the same time.</li>
     <li>If lamp 2 is started first, lamp 1 cannot be turned on at the same time.</li>
   </ul>
@@ -135,10 +135,10 @@
 
   <p><strong>Sequence of Operation</strong></p>
   <ul>
-    <li>Pressing push button 1 turns lamp 1 on. Push button 3 turns it off.</li>
-    <li>Pressing push button 2 turns lamp 2 on. Push button 3 turns it off.</li>
+    <li>Pressing push button 2S turns lamp 1 on. The common stop push button 1S turns it off.</li>
+    <li>Pressing push button 3S turns lamp 2 on. The common stop push button 1S turns it off.</li>
     <li>Only one lamp can run at a time.</li>
-    <li>If lamp 1 is on and push button 2 is pressed, lamp 2 turns on and lamp 1 turns off immediately.</li>
+    <li>If lamp 1 is on and push button 3S is pressed, lamp 2 turns on and lamp 1 turns off immediately.</li>
     <li>The same logic applies to both lamps.</li>
   </ul>
 
@@ -151,10 +151,10 @@
 
   <p><strong>Sequence of Operation</strong></p>
   <ul>
-    <li>Pressing NO push button 1 turns relay 1 on.</li>
-    <li>Pressing NO push button 2 turns relay 2 on.</li>
-    <li>Pressing NO push button 3 turns relay 3 on.</li>
-    <li>The starting sequence is 1, 2, 3 and the stopping sequence is 3, 2, 1.</li>
+    <li>Three start push buttons (2S, 4S and 6S) and three stop push buttons (1S, 3S and 5S) control the three relays, and each relay latches through its own contact.</li>
+    <li>Pressing start 2S turns relay 1 on. Relay 2 can only start after relay 1, and relay 3 can only start after relay 2 — the circuit itself enforces the starting order 1, 2, 3.</li>
+    <li>Stopping is enforced in reverse: relay 1 cannot be stopped while relay 2 is running, and relay 2 cannot be stopped while relay 3 is running.</li>
+    <li>So the starting sequence is 1, 2, 3 and the stopping sequence is 3, 2, 1 — enforced by the circuit, not just by the operator.</li>
   </ul>
 
   <a href="https://drive.google.com/file/d/1Tf7EinWvBZGxIkn4goXVUwBCiPfxpYH2/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Watch video: sequential relay start and reverse stop">View video</a>
@@ -168,7 +168,7 @@
   <ul>
     <li>Pressing the NO push button turns relay 1 on.</li>
     <li>When relay 1 turns on, relay 2 turns on at the same time.</li>
-    <li>If relay 2 does not turn on after relay 1 is activated, relay 1 turns off immediately.</li>
+    <li>If relay 2 does not turn on after relay 1 is activated, relay 1 cannot stay latched — it turns off as soon as the start push button is released.</li>
     <li>A stop switch is available for both relays.</li>
   </ul>
 
